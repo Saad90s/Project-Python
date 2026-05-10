@@ -1,0 +1,80 @@
+{% extends 'clubs/base.html' %}
+
+{% block title %}Liste des Membres{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-person-lines-fill text-primary"></i> Membres</h2>
+    <a href="{% url 'membre_create' %}" class="btn btn-primary">
+        <i class="bi bi-person-plus"></i> Inscrire un Membre
+    </a>
+</div>
+
+<!-- Filtre par club -->
+<div class="card mb-4">
+    <div class="card-body py-2">
+        <form method="get" class="d-flex align-items-center gap-3">
+            <label class="form-label mb-0 fw-semibold">Filtrer par club :</label>
+            <select name="club" class="form-select form-select-sm" style="max-width:250px;"
+                    onchange="this.form.submit()">
+                <option value="">-- Tous les clubs --</option>
+                {% for club in clubs %}
+                    <option value="{{ club.pk }}"
+                        {% if club_selectionne == club.pk %}selected{% endif %}>
+                        {{ club.nom }}
+                    </option>
+                {% endfor %}
+            </select>
+            {% if club_selectionne %}
+                <a href="{% url 'membre_list' %}" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-x"></i> Effacer le filtre
+                </a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+{% if membres %}
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th><th>Nom</th><th>Prénom</th><th>Email</th>
+                    <th>Club</th><th>Inscription</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in membres %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ m.nom }}</td>
+                    <td>{{ m.prenom }}</td>
+                    <td>{{ m.email }}</td>
+                    <td>
+                        <a href="{% url 'club_detail' m.club.pk %}" class="text-decoration-none">
+                            {{ m.club.nom }}
+                        </a>
+                    </td>
+                    <td>{{ m.date_inscription }}</td>
+                    <td>
+                        <a href="{% url 'membre_update' m.pk %}" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'membre_delete' m.pk %}" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="bi bi-person-x display-3 text-muted"></i>
+    <p class="text-muted mt-3">Aucun membre trouvé.</p>
+</div>
+{% endif %}
+{% endblock %}

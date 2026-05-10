@@ -1,0 +1,31 @@
+{% extends 'clubs/base.html' %}
+
+{% block title %}Supprimer {{ membre.prenom }} {{ membre.nom }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Confirmer la suppression</h5>
+            </div>
+            <div class="card-body text-center py-4">
+                <p class="fs-5">Êtes-vous sûr de vouloir supprimer le membre :</p>
+                <h4 class="text-danger">{{ membre.prenom }} {{ membre.nom }}</h4>
+                <p class="text-muted small">du club <strong>{{ membre.club.nom }}</strong> ?</p>
+                <div class="d-flex gap-3 justify-content-center mt-4">
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Oui, supprimer
+                        </button>
+                    </form>
+                    <a href="{% url 'membre_list' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-lg"></i> Annuler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'clubs/base.html' %}
+
+{% block title %}{{ club.nom }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'club_list' %}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Retour
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h2 class="card-title">{{ club.nom }}</h2>
+                <span class="badge bg-primary mb-2">{{ club.get_categorie_display }}</span>
+                <p class="card-text">{{ club.description }}</p>
+                <small class="text-muted"><i class="bi bi-calendar"></i> Créé le {{ club.date_creation }}</small>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{% url 'club_update' club.pk %}" class="btn btn-warning btn-sm">
+                    <i class="bi bi-pencil"></i> Modifier
+                </a>
+                <a href="{% url 'club_delete' club.pk %}" class="btn btn-danger btn-sm">
+                    <i class="bi bi-trash"></i> Supprimer
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Membres du club -->
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-people"></i> Membres ({{ membres.count }})</h5>
+        <a href="{% url 'membre_create' %}" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-person-plus"></i> Inscrire
+        </a>
+    </div>
+    <div class="card-body p-0">
+        {% if membres %}
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nom</th><th>Prénom</th><th>Email</th><th>Inscription</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in membres %}
+                <tr>
+                    <td>{{ m.nom }}</td>
+                    <td>{{ m.prenom }}</td>
+                    <td>{{ m.email }}</td>
+                    <td>{{ m.date_inscription }}</td>
+                    <td>
+                        <a href="{% url 'membre_update' m.pk %}" class="btn btn-xs btn-outline-warning btn-sm">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'membre_delete' m.pk %}" class="btn btn-xs btn-outline-danger btn-sm">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted text-center py-3">Aucun membre inscrit dans ce club.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Activités du club -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-lightning"></i> Activités ({{ activites.count }})</h5>
+    </div>
+    <div class="card-body p-0">
+        {% if activites %}
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>Titre</th><th>Date</th><th>Lieu</th></tr>
+            </thead>
+            <tbody>
+                {% for a in activites %}
+                <tr>
+                    <td>{{ a.titre }}</td>
+                    <td>{{ a.date }}</td>
+                    <td>{{ a.lieu }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted text-center py-3">Aucune activité planifiée.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
